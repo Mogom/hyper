@@ -75,7 +75,7 @@ const url = `file://${resolve(isDev ? __dirname : app.getAppPath(), 'index.html'
 console.log('electron will open', url);
 
 async function installDevExtensions(isDev_: boolean) {
-  if (!isDev_) {
+  if (!isDev_ || process.env.HYPER_INSTALL_DEVTOOLS !== '1') {
     return [];
   }
   const {default: installer, REACT_DEVELOPER_TOOLS, REDUX_DEVTOOLS} = await import('electron-devtools-installer');
@@ -91,6 +91,10 @@ async function installDevExtensions(isDev_: boolean) {
 // eslint-disable-next-line @typescript-eslint/no-misused-promises
 app.on('ready', () =>
   installDevExtensions(isDev)
+    .catch((err) => {
+      console.error('Error while loading devtools extensions', err);
+      return [];
+    })
     .then(() => {
       function createWindow(
         fn?: (win: BrowserWindow) => void,
@@ -207,9 +211,6 @@ app.on('ready', () =>
         }
         void installCLI(false);
       }
-    })
-    .catch((err) => {
-      console.error('Error while loading devtools extensions', err);
     })
 );
 

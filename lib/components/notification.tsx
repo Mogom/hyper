@@ -25,6 +25,7 @@ const Notification = forwardRef<HTMLDivElement, React.PropsWithChildren<Notifica
     if (el) {
       el.addEventListener('webkitTransitionEnd', () => {
         if (dismissing) {
+          // eslint-disable-next-line @typescript-eslint/no-unsafe-call
           props.onDismiss();
         }
       });

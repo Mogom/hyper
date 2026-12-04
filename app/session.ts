@@ -20,7 +20,7 @@ const createNodePtyError = () =>
 
 let spawn: typeof npSpawn;
 try {
-  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
   spawn = require('node-pty').spawn;
 } catch (err) {
   throw createNodePtyError();

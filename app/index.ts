@@ -190,7 +190,7 @@ app.on('ready', () =>
               }
             }
           ]);
-          app.dock.setMenu(dockMenu);
+          app.dock?.setMenu(dockMenu);
         }
 
         Menu.setApplicationMenu(AppMenu.buildMenu(menu));
@@ -250,3 +250,13 @@ app.on('open-url', (_event, sshUrl) => {
     win.rpc.emit('open ssh', destination);
   });
 });
+
+// @electron/remote resuelve './x' desde un módulo equivocado; usamos esta carpeta (target/)
+(app as unknown as NodeJS.EventEmitter).on(
+  'remote-require',
+  (event: {returnValue: unknown}, _webContents: unknown, moduleName: string) => {
+    if (moduleName.startsWith('./')) {
+      event.returnValue = require(moduleName);
+    }
+  }
+);

@@ -1,3 +1,4 @@
+import type {EventEmitter} from 'events';
 // Packages
 import electron, {app} from 'electron';
 import type {BrowserWindow, AutoUpdater} from 'electron';
@@ -78,16 +79,17 @@ const updater = (win: BrowserWindow) => {
   }
 
   const {rpc} = win;
+  const updateEvents = autoUpdater as unknown as EventEmitter;
 
-  const onupdate = (ev: Event, releaseNotes: string, releaseName: string, date: Date, updateUrl: string) => {
+  const onupdate = (_ev: unknown, releaseNotes: string, releaseName: string, date: Date, updateUrl: string) => {
     const releaseUrl = updateUrl || `https://github.com/vercel/hyper/releases/tag/${releaseName}`;
     rpc.emit('update available', {releaseNotes, releaseName, releaseUrl, canInstall: !isLinux});
   };
 
   if (isLinux) {
-    autoUpdater.on('update-available', onupdate);
+    updateEvents.on('update-available', onupdate);
   } else {
-    autoUpdater.on('update-downloaded', onupdate);
+    updateEvents.on('update-downloaded', onupdate);
   }
 
   rpc.once('quit and install', () => {
@@ -110,9 +112,9 @@ const updater = (win: BrowserWindow) => {
 
   win.on('close', () => {
     if (isLinux) {
-      autoUpdater.removeListener('update-available', onupdate);
+      updateEvents.removeListener('update-available', onupdate);
     } else {
-      autoUpdater.removeListener('update-downloaded', onupdate);
+      updateEvents.removeListener('update-downloaded', onupdate);
     }
   });
 };

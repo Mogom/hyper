@@ -1,6 +1,14 @@
-import {clipboard} from 'electron';
+import {clipboard as electronClipboard} from 'electron';
 
 import plist from 'plist';
+
+// TODO: Electron's typings now declare an async, web-style clipboard API. The darwin/win32
+// branches below still use the legacy synchronous format API, which this shim only types.
+// Linux never reaches them. Not verified on macOS/Windows.
+const clipboard = electronClipboard as unknown as {
+  has(format: string): boolean;
+  read(format: string): string;
+};
 
 const getPath = (platform: string) => {
   switch (platform) {

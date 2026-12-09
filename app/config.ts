@@ -48,6 +48,7 @@ const _watch = () => {
       cfg = _import();
       notify('Configuration updated', 'Hyper configuration reloaded!');
       watchers.forEach((fn) => {
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-call
         fn();
       });
       checkDeprecatedConfig();

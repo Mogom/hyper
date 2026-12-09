@@ -1,0 +1,58 @@
+{
+  "label": "baseline-electron22",
+  "date": "2026-12-04T00:21:10.498Z",
+  "runs": 10,
+  "versions": {
+    "electron": "22.3.25",
+    "chrome": "108.0.5359.215",
+    "node": "16.17.1"
+  },
+  "machine": {
+    "cpu": "Intel(R) Core(TM) i5-8365U CPU @ 1.60GHz",
+    "cores": 8,
+    "totalMemGb": 8
+  },
+  "windowMs": {
+    "mean": 1033.7,
+    "median": 1043.7,
+    "stdev": 51.8,
+    "min": 947.3,
+    "max": 1100.3
+  },
+  "terminalReadyMs": {
+    "mean": 1560.4,
+    "median": 1557,
+    "stdev": 28.1,
+    "min": 1506.8,
+    "max": 1606.4
+  },
+  "totalRamMb": {
+    "mean": 609.3,
+    "median": 609.2,
+    "stdev": 1.6,
+    "min": 607.5,
+    "max": 613.2
+  },
+  "lastRunProcesses": [
+    {
+      "type": "Browser",
+      "kb": 182208
+    },
+    {
+      "type": "GPU",
+      "kb": 127360
+    },
+    {
+      "type": "Utility",
+      "kb": 74244
+    },
+    {
+      "type": "Tab",
+      "kb": 171524
+    },
+    {
+      "type": "Utility",
+      "kb": 66988
+    }
+  ]
+}

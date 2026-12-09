@@ -62,7 +62,7 @@ config.subscribe(() => {
 // so plugins can `require` them without needing their own version
 // https://github.com/vercel/hyper/issues/619
 function patchModuleLoad() {
-  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
   const Module = require('module');
   const originalLoad = Module._load;
   Module._load = function _load(modulePath: string) {
@@ -155,7 +155,7 @@ function getPluginVersions() {
   return paths_.map((path_) => {
     let version: string | null = null;
     try {
-      // eslint-disable-next-line @typescript-eslint/no-var-requires
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
       version = require(resolve(path_, 'package.json')).version;
       //eslint-disable-next-line no-empty
     } catch (err) {}
@@ -284,6 +284,7 @@ function requirePlugins(): any[] {
   const load = (path_: string) => {
     let mod: Record<string, any>;
     try {
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
       mod = require(path_);
       const exposed = mod && Object.keys(mod).some((key) => availableExtensions.has(key));
       if (!exposed) {
@@ -294,7 +295,7 @@ function requirePlugins(): any[] {
       // populate the name for internal errors here
       mod._name = basename(path_);
       try {
-        // eslint-disable-next-line @typescript-eslint/no-var-requires
+        // eslint-disable-next-line @typescript-eslint/no-require-imports
         mod._version = require(resolve(path_, 'package.json')).version;
       } catch (err) {
         console.warn(`No package.json found in ${path_}`);

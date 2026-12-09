@@ -109,6 +109,7 @@ function getDecorated<P extends Record<string, any>>(
         let class__;
 
         try {
+          // eslint-disable-next-line @typescript-eslint/no-unsafe-call
           class__ = fn(class_, {React, PureComponent, Notification, notify});
           class__.displayName = `${fn._pluginName}(${name})`;
         } catch (err) {
@@ -168,7 +169,7 @@ export function decorate<P extends Record<string, any>>(
 // patching Module._load
 // so plugins can `require` them without needing their own version
 // https://github.com/vercel/hyper/issues/619
-// eslint-disable-next-line @typescript-eslint/no-var-requires
+// eslint-disable-next-line @typescript-eslint/no-require-imports
 const Module = require('module') as typeof import('module') & {_load: Function};
 const originalLoad = Module._load;
 Module._load = function _load(path: string) {

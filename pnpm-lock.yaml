@@ -298,8 +298,8 @@ importers:
         specifier: 8.1.0
         version: 8.1.0
       playwright:
-        specifier: 1.43.1
-        version: 1.43.1
+        specifier: 1.61.1
+        version: 1.61.1
       plist:
         specifier: 3.1.0
         version: 3.1.0
@@ -3876,14 +3876,14 @@ packages:
     resolution: {integrity: sha512-Ie9z/WINcxxLp27BKOCHGde4ITq9UklYKDzVo1nhk5sqGEXU3FpkwP5GM2voTGJkGd9B3Otl+Q4uwSOeSUtOBA==}
     engines: {node: '>=14.16'}
 
-  playwright-core@1.43.1:
-    resolution: {integrity: sha512-EI36Mto2Vrx6VF7rm708qSnesVQKbxEWvPrfA1IPY6HgczBplDx7ENtx+K2n4kJ41sLLkuGfmb0ZLSSXlDhqPg==}
-    engines: {node: '>=16'}
+  playwright-core@1.61.1:
+    resolution: {integrity: sha512-h7Qlt6m4REp25qvIdvbDtVmD4LqVXfpRxhORv9L0jzETM05p4fuPJ3dKyuSXQxDSbXnmS79HAgi9589lGSpLkg==}
+    engines: {node: '>=18'}
     hasBin: true
 
-  playwright@1.43.1:
-    resolution: {integrity: sha512-V7SoH0ai2kNt1Md9E3Gwas5B9m8KR2GVvwZnAI6Pg0m3sh7UvgiYhRrhsziCmqMJNouPckiOhk8T+9bSAK0VIA==}
-    engines: {node: '>=16'}
+  playwright@1.61.1:
+    resolution: {integrity: sha512-DWnY5o3YbLWK4GovuAVwpqL+1VwGNdUGrRr++8j8PtQQzvAVZUIMjKQ90fY689sEJZJBbZVw1rXaOKSTitkzPQ==}
+    engines: {node: '>=18'}
     hasBin: true
 
   plist@3.1.0:
@@ -9127,11 +9127,11 @@ snapshots:
     dependencies:
       find-up: 6.3.0
 
-  playwright-core@1.43.1: {}
+  playwright-core@1.61.1: {}
 
-  playwright@1.43.1:
+  playwright@1.61.1:
     dependencies:
-      playwright-core: 1.43.1
+      playwright-core: 1.61.1
     optionalDependencies:
       fsevents: 2.3.2
 

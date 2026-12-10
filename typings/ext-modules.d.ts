@@ -18,3 +18,5 @@ declare module 'sudo-prompt' {
     callback: (error?: Error, stdout?: string | Buffer, stderr?: string | Buffer) => void
   ): void;
 }
+
+declare module '*.css';

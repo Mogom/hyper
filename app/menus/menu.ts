@@ -58,7 +58,7 @@ export const createMenu = (
       message: `${appName} ${appVersion} (${updateChannel})`,
       detail: `Renderers: ${renderers}\nPlugins: ${pluginList}\n\nCreated by Guillermo Rauch\nCopyright © 2022 Vercel, Inc.`,
       buttons: [],
-      icon: icon as any
+      icon: icon
     });
   };
   const menu = [

@@ -1,4 +1,5 @@
 import type {EventEmitter} from 'events';
+
 // Packages
 import electron, {app} from 'electron';
 import type {BrowserWindow, AutoUpdater} from 'electron';

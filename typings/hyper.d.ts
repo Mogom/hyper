@@ -139,7 +139,8 @@ export type IUiReducer = Reducer<uiState, HyperActions>;
 
 export type ISessionReducer = Reducer<sessionState, HyperActions>;
 
-import type {Middleware, Reducer} from 'redux';
+import type {Dispatch, Middleware, Reducer} from 'redux';
+import type {ThunkDispatch} from 'redux-thunk';
 export type hyperPlugin = {
   getTabProps: any;
   getTabsProps: any;
@@ -189,15 +190,14 @@ export type HyperActions = (
   | TabActions
 ) & {effect?: () => void};
 
-import type configureStore from '../lib/store/configure-store';
-export type HyperDispatch = ReturnType<typeof configureStore>['dispatch'];
+export type HyperDispatch = ThunkDispatch<HyperState, undefined, HyperActions> & Dispatch<HyperActions>;
 
-import type {ReactChild, ReactNode} from 'react';
+import type {ReactNode} from 'react';
 type extensionProps = Partial<{
-  customChildren: ReactChild | ReactChild[];
-  customChildrenBefore: ReactChild | ReactChild[];
+  customChildren: ReactNode;
+  customChildrenBefore: ReactNode;
   customCSS: string;
-  customInnerChildren: ReactChild | ReactChild[];
+  customInnerChildren: ReactNode;
 }>;
 
 import type {HeaderConnectedProps} from '../lib/containers/header';
@@ -403,4 +403,6 @@ export type Mutable<T> = T extends Immutable<infer U> ? (Exclude<U, T> extends n
 
 export type immutableRecord<T> = {[k in keyof T]: Immutable<T[k]>};
 
-export type Assignable<T, U> = {[k in keyof U]: k extends keyof T ? T[k] : U[k]} & Partial<T>;
+export type Assignable<T, U> = {
+  [k in keyof U]: k extends keyof T ? T[k] : U[k];
+} & Partial<T>;

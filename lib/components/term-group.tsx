@@ -4,6 +4,7 @@ import {connect} from 'react-redux';
 
 import type {HyperState, HyperDispatch, TermGroupProps, TermGroupOwnProps} from '../../typings/hyper';
 import {resizeTermGroup} from '../actions/term-groups';
+import {makeGetChildGroups} from '../selectors';
 import {decorate, getTermProps, getTermGroupProps} from '../utils/plugins';
 
 import SplitPane_ from './split-pane';
@@ -35,7 +36,7 @@ class TermGroup_ extends React.PureComponent<TermGroupProps> {
     return map[uid];
   }
 
-  renderSplit(groups: JSX.Element[]) {
+  renderSplit(groups: React.ReactElement[]) {
     const [first, ...rest] = groups;
     if (rest.length === 0) {
       return first;
@@ -125,7 +126,7 @@ class TermGroup_ extends React.PureComponent<TermGroupProps> {
       return this.renderTerm(termGroup.sessionUid);
     }
 
-    const groups = childGroups.asMutable().map((child) => {
+    const groups = childGroups.map((child) => {
       const props = getTermGroupProps(
         child.uid,
         this.props.parentProps,
@@ -139,9 +140,13 @@ class TermGroup_ extends React.PureComponent<TermGroupProps> {
   }
 }
 
-const mapStateToProps = (state: HyperState, ownProps: TermGroupOwnProps) => ({
-  childGroups: ownProps.termGroup.children.map((uid) => state.termGroups.termGroups[uid])
-});
+const makeMapStateToProps = () => {
+  const getChildGroups = makeGetChildGroups();
+
+  return (state: HyperState, ownProps: TermGroupOwnProps) => ({
+    childGroups: getChildGroups(state, ownProps.termGroup.children)
+  });
+};
 
 const mapDispatchToProps = (dispatch: HyperDispatch, ownProps: TermGroupOwnProps) => ({
   onTermGroupResize(splitSizes: number[]) {
@@ -149,10 +154,13 @@ const mapDispatchToProps = (dispatch: HyperDispatch, ownProps: TermGroupOwnProps
   }
 });
 
-const TermGroup = connect(mapStateToProps, mapDispatchToProps, null, {forwardRef: true})(TermGroup_);
+const TermGroup = connect(makeMapStateToProps, mapDispatchToProps, null, {
+  forwardRef: true
+})(TermGroup_);
 
 const DecoratedTermGroup = decorate(TermGroup, 'TermGroup');
 
 export default TermGroup;
 
-export type TermGroupConnectedProps = ReturnType<typeof mapStateToProps> & ReturnType<typeof mapDispatchToProps>;
+export type TermGroupConnectedProps = ReturnType<ReturnType<typeof makeMapStateToProps>> &
+  ReturnType<typeof mapDispatchToProps>;

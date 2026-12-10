@@ -10,7 +10,6 @@ import {require as remoteRequire} from '@electron/remote';
 // TODO: Should be updates to new async API https://medium.com/@nornagon/electrons-remote-module-considered-harmful-70d69500f31
 import ReactDOM from 'react-dom';
 import {connect as reduxConnect} from 'react-redux';
-import type {ConnectOptions} from 'react-redux/es/components/connect';
 import type {Dispatch, Middleware} from 'redux';
 
 import type {
@@ -169,7 +168,9 @@ export function decorate<P extends Record<string, any>>(
 // so plugins can `require` them without needing their own version
 // https://github.com/vercel/hyper/issues/619
 // eslint-disable-next-line @typescript-eslint/no-require-imports
-const Module = require('module') as typeof import('module') & {_load: Function};
+const Module = require('module') as typeof import('module') & {
+  _load: Function;
+};
 const originalLoad = Module._load;
 Module._load = function _load(path: string) {
   // PLEASE NOTE: Code changes here, also need to be changed in
@@ -460,7 +461,7 @@ export function connect<stateProps extends {}, dispatchProps>(
   stateFn: (state: HyperState) => stateProps,
   dispatchFn: (dispatch: HyperDispatch) => dispatchProps,
   c: null | undefined,
-  d: ConnectOptions = {}
+  d: Parameters<typeof reduxConnect>[3] = {}
 ) {
   return <P extends Record<string, unknown>>(
     Class: ComponentType<P & stateProps & dispatchProps>,

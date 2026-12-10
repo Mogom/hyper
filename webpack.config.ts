@@ -33,12 +33,12 @@ const config: webpack.Configuration[] = [
         patterns: [
           {
             from: './app/*.html',
-            globOptions: {ignore: ['**/node_modules/**']},
+            globOptions: { ignore: ['**/node_modules/**'] },
             to: '[name][ext]'
           },
           {
             from: './app/*.json',
-            globOptions: {ignore: ['**/node_modules/**']},
+            globOptions: { ignore: ['**/node_modules/**'] },
             to: '[name][ext]'
           },
           {
@@ -48,7 +48,7 @@ const config: webpack.Configuration[] = [
           },
           {
             from: './app/config/*.json',
-            globOptions: {ignore: ['**/node_modules/**']},
+            globOptions: { ignore: ['**/node_modules/**'] },
             to: './config/[name][ext]'
           },
           {
@@ -61,7 +61,7 @@ const config: webpack.Configuration[] = [
           },
           {
             from: './app/keymaps/*.json',
-            globOptions: {ignore: ['**/node_modules/**']},
+            globOptions: { ignore: ['**/node_modules/**'] },
             to: './keymaps/[name][ext]'
           },
           {
@@ -119,10 +119,9 @@ const config: webpack.Configuration[] = [
       'php-escape-shell': 'require("./node_modules/php-escape-shell/php-escape-shell.js")',
       plist: 'require("./node_modules/plist/index.js")',
       'react-dom': 'require("./node_modules/react-dom/index.js")',
-      'react-redux': 'require("./node_modules/react-redux/lib/index.js")',
-      react: 'require("./node_modules/react/index.js")',
-      'redux-thunk': 'require("./node_modules/redux-thunk/lib/index.js")',
-      redux: 'require("./node_modules/redux/lib/redux.js")',
+      react: `require("./node_modules/react/cjs/react.${isProd ? 'production' : 'development'}.js")`,
+      'redux-thunk': 'require("./node_modules/redux-thunk/dist/cjs/redux-thunk.cjs")',
+      redux: 'require("./node_modules/redux/dist/cjs/redux.cjs")',
       reselect: 'require("./node_modules/reselect/lib/index.js")',
       'seamless-immutable': 'require("./node_modules/seamless-immutable/src/seamless-immutable.js")',
       stylis: 'require("./node_modules/stylis/stylis.js")',
@@ -139,7 +138,7 @@ const config: webpack.Configuration[] = [
       xterm: 'require("./node_modules/xterm/lib/xterm.js")'
     },
     plugins: [
-      new webpack.IgnorePlugin({resourceRegExp: /.*\.js.map$/i}),
+      new webpack.IgnorePlugin({ resourceRegExp: /.*\.js.map$/i }),
 
       new webpack.DefinePlugin({
         'process.env': {
@@ -189,7 +188,7 @@ const config: webpack.Configuration[] = [
     },
     plugins: [
       // spawn-sync is required by execa if node <= 0.10
-      new webpack.IgnorePlugin({resourceRegExp: /(.*\.js.map|spawn-sync)$/i}),
+      new webpack.IgnorePlugin({ resourceRegExp: /(.*\.js.map|spawn-sync)$/i }),
       new webpack.DefinePlugin({
         'process.env.NODE_ENV': JSON.stringify(nodeEnv)
       })

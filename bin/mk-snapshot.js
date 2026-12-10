@@ -3,29 +3,33 @@ const vm = require('vm');
 const path = require('path');
 const fs = require('fs');
 const electronLink = require('electron-link');
-const {mkdirp} = require('fs-extra');
-
-const excludedModules = {};
+const { mkdirp } = require('fs-extra');
 
 const crossArchDirs = ['clang_x86_v8_arm', 'clang_x64_v8_arm64', 'win_clang_x64'];
 
 async function main() {
   const baseDirPath = path.resolve(__dirname, '..');
+  const excludedModuleRoots = ['react', 'react-dom', 'react-redux'].map((moduleName) =>
+    path.resolve(baseDirPath, 'node_modules', moduleName)
+  );
 
   console.log('Creating a linked script..');
   const result = await electronLink({
     baseDirPath: baseDirPath,
     mainPath: `${__dirname}/snapshot-libs.js`,
     cachePath: `${baseDirPath}/cache`,
-    // eslint-disable-next-line no-prototype-builtins
-    shouldExcludeModule: (modulePath) => excludedModules.hasOwnProperty(modulePath)
+    shouldExcludeModule: ({ requiredModulePath }) =>
+      typeof requiredModulePath === 'string' &&
+      excludedModuleRoots.some(
+        (moduleRoot) => requiredModulePath === moduleRoot || requiredModulePath.startsWith(`${moduleRoot}${path.sep}`)
+      )
   });
 
   const snapshotScriptPath = `${baseDirPath}/cache/snapshot-libs.js`;
   fs.writeFileSync(snapshotScriptPath, result.snapshotScript);
 
   // Verify if we will be able to use this in `mksnapshot`
-  vm.runInNewContext(result.snapshotScript, undefined, {filename: snapshotScriptPath, displayErrors: true});
+  vm.runInNewContext(result.snapshotScript, undefined, { filename: snapshotScriptPath, displayErrors: true });
 
   const outputBlobPath = `${baseDirPath}/cache/${process.env.npm_config_arch}`;
   await mkdirp(outputBlobPath);

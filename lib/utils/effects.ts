@@ -11,12 +11,11 @@ import type {HyperActions, HyperState} from '../../typings/hyper';
  */
 const effectsMiddleware: Middleware<{}, HyperState, Dispatch<HyperActions>> = () => (next) => (action) => {
   const ret = next(action);
-  if (action.effect) {
+  if (typeof action === 'object' && action !== null && 'effect' in action && typeof action.effect === 'function') {
     // eslint-disable-next-line @typescript-eslint/no-unsafe-call
     action.effect();
-    delete action.effect;
+    delete (action as HyperActions).effect;
   }
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-return
   return ret;
 };
 export default effectsMiddleware;

@@ -33,12 +33,12 @@ const config: webpack.Configuration[] = [
         patterns: [
           {
             from: './app/*.html',
-            globOptions: { ignore: ['**/node_modules/**'] },
+            globOptions: {ignore: ['**/node_modules/**']},
             to: '[name][ext]'
           },
           {
             from: './app/*.json',
-            globOptions: { ignore: ['**/node_modules/**'] },
+            globOptions: {ignore: ['**/node_modules/**']},
             to: '[name][ext]'
           },
           {
@@ -48,7 +48,7 @@ const config: webpack.Configuration[] = [
           },
           {
             from: './app/config/*.json',
-            globOptions: { ignore: ['**/node_modules/**'] },
+            globOptions: {ignore: ['**/node_modules/**']},
             to: './config/[name][ext]'
           },
           {
@@ -61,7 +61,7 @@ const config: webpack.Configuration[] = [
           },
           {
             from: './app/keymaps/*.json',
-            globOptions: { ignore: ['**/node_modules/**'] },
+            globOptions: {ignore: ['**/node_modules/**']},
             to: './keymaps/[name][ext]'
           },
           {
@@ -138,7 +138,7 @@ const config: webpack.Configuration[] = [
       xterm: 'require("./node_modules/xterm/lib/xterm.js")'
     },
     plugins: [
-      new webpack.IgnorePlugin({ resourceRegExp: /.*\.js.map$/i }),
+      new webpack.IgnorePlugin({resourceRegExp: /.*\.js.map$/i}),
 
       new webpack.DefinePlugin({
         'process.env': {
@@ -188,7 +188,7 @@ const config: webpack.Configuration[] = [
     },
     plugins: [
       // spawn-sync is required by execa if node <= 0.10
-      new webpack.IgnorePlugin({ resourceRegExp: /(.*\.js.map|spawn-sync)$/i }),
+      new webpack.IgnorePlugin({resourceRegExp: /(.*\.js.map|spawn-sync)$/i}),
       new webpack.DefinePlugin({
         'process.env.NODE_ENV': JSON.stringify(nodeEnv)
       })
